@@ -25,7 +25,7 @@ def audit(files):
         path = Path(name)
         if path.is_absolute() or ".." in path.parts or ".git" in path.parts:
             issues.append([name,"unsafe path"])
-        if path.name in FORBIDDEN_NAMES or (path.suffix not in ALLOWED and path.name != ".gitignore"):
+        if path.name in FORBIDDEN_NAMES or (path.suffix not in ALLOWED and name not in {".gitignore", "LICENSE"}):
             issues.append([name,"non-curated file type/name"])
         if len(data) > 512_000:
             issues.append([name,"oversized text file"])

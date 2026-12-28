@@ -16,7 +16,7 @@ def external(path):
 
 
 def parser():
-    p = argparse.ArgumentParser(prog="roboncap", description="Private-review Core 350 toolkit")
+    p = argparse.ArgumentParser(prog="roboncap", description="RoboNCAP Core 350 toolkit")
     sub = p.add_subparsers(dest="command", required=True)
     check = sub.add_parser("check", help="Verify pinned local Core files and reproduce historical tables")
     check.add_argument("--core", required=True, type=Path)

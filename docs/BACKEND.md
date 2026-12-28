@@ -1,6 +1,6 @@
 # Implementing a simulator backend
 
-This export contains a functioning execution harness but **no qualified portable LIBERO task backend**. The private Core package omits the simulator, task assets, resets, reference actions and triangle-surface verifier. The R01.2 ZIP supplies only a kinematic inspection fixture. The existing canonical runtime uses additional first-party integration modules, robot/task assets and permission-sensitive dependencies. They were inspected read-only; their redistribution and portability were not established. No backend named `my_backend` is included.
+This export contains a functioning execution harness but **no qualified portable LIBERO task backend**. The Core 350 dataset omits the simulator, task assets, resets, reference actions and triangle-surface verifier. The R01.2 ZIP supplies only a kinematic inspection fixture. The existing canonical runtime uses additional first-party integration modules, robot/task assets and permission-sensitive dependencies. They were inspected read-only; their redistribution and portability were not established. No backend named `my_backend` is included.
 
 Before a third party can run Core with its own policy, the owner must provide or authorize a clean integration containing:
 

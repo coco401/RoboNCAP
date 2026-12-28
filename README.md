@@ -1,6 +1,6 @@
 # RoboNCAP
 
-**Core 350 v1 · standalone toolkit · private owner review**
+**Core 350 v1 · standalone toolkit · [MIT License](LICENSE)**
 
 RoboNCAP measures task completion and recorded interaction signals when a hand approaches a robot, blocks its path, or is exposed to an object-mediated hazard. This repository provides working offline validation, matched execution planning, local hand preparation/verification, policy adapters, canonical schedules/triggers, a rollout harness, event scoring and reports.
 
@@ -15,7 +15,9 @@ RoboNCAP measures task completion and recorded interaction signals when a hand a
 | Connect an external policy | In-process or JSON-lines adapter, timeout handling, example | Your policy and simulator backend |
 | Resume and report a new run | `run`, `report` | An implemented, separately reviewed simulator backend |
 
-This private toolkit has no license assigned. Keep this repository private while owner review is pending. See [permissions](NOTICE.md). No data, hands, model weights, images, logs or licensed derivatives are included.
+## License
+
+The toolkit and its documentation use the [MIT License](LICENSE). Data, hand assets, simulator dependencies and model weights are distributed separately under their own terms. See [NOTICE.md](NOTICE.md) for details.
 
 ## 1. Set up a clean checkout
 
@@ -219,5 +221,3 @@ Checks cover the real historical totals, all parameter samplers, the nine-row/se
 - [LIBERO environment and task project](https://github.com/Lifelong-Robot-Learning/LIBERO)
 - [OpenPI remote inference design](https://github.com/Physical-Intelligence/openpi/blob/main/docs/remote_inference.md) — an external design reference; no OpenPI client is bundled or claimed tested.
 - [MANO project](https://mano.is.tue.mpg.de/) and [license](https://mano.is.tue.mpg.de/license.html); Romero, Tzionas and Black, *Embodied Hands: Modeling and Capturing Hands and Bodies Together*, ACM TOG / SIGGRAPH Asia, 2017.
-
-External software, data and asset permissions remain separate. This repository ships no credentials, upstream remote, internal history or release authorization.
