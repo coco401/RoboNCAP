@@ -2,6 +2,8 @@
 
 The delivery report beside the standalone repository contains exact local commands, output paths, commit/ZIP identities and results. The repository itself deliberately contains no generated reports, private asset paths, source archives or execution logs.
 
+The public dataset revisions supersede the private review metadata. All 14 files were downloaded without Hugging Face credentials and checked against local SHA-256 digests. Only README, provenance and checksum records changed within the Core package and the Hand ZIP.
+
 Verified locally:
 
 - Python 3.12 standard-library offline commands and installed CLI.
@@ -17,7 +19,7 @@ Not verified or supplied:
 - A real robot/task policy evaluation, model inference or new reference trajectory run. No model, Slurm or evaluation jobs were submitted.
 - Portable canonical LIBERO/robosuite installation, camera/controller semantics, full runtime robot resets, R01.2 finite-mass task assembly, staged drawer runtime reset, original triangle-surface verifier or the 17-case carried-object transport scorer added after the inspected earlier matched split. Missing transport scoring fails explicitly, including in the real milk integration.
 - A complete authorized converter/texture path from official MANO model parameters to the exact benchmark OBJ/PNG inputs.
-- Private HF authenticated download execution by this toolkit, Linux/macOS runtime portability, GPU rendering or a second physical machine. The owner supplied immutable private HF revisions; local corresponding files were checked.
-- Public redistribution permission or a code/data/asset license assignment.
+- Authenticated downloads, Linux/macOS runtime portability, GPU rendering or a second physical machine.
+- A public release or license for this private evaluation toolkit. The two Hugging Face datasets state their own terms.
 
 The tests in `tests/fake_backend.py` simulate the **harness protocol**, not task physics, policy performance or event detector validity. They report `execution_kind=synthetic_test`; their generated outputs are temporary and not shipped. The historical check parses existing results and is explicitly labelled `historical_table_check`. The hand smoke output sets `policy_run=false`.

@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import mean
 from .io import digest, read_json, safe_file, write_json
 
-REVISION = "20b878ce3ab5b5f8db86da4c277330f32cd1e57a"
+REVISION = "4d7804796dc701ba3c3b52236d671ec03e48b460"
 DATASET = "coco401/RoboNCAP-Core-350"
 PINNED = read_json(Path(__file__).with_name("core_hashes.json"))
 KEY = ("scenario", "arm", "strict_run_id")

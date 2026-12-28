@@ -3,9 +3,9 @@ from pathlib import Path
 from .io import digest, identity, read_json, safe_file
 from . import mano_prepare
 
-R012_ARCHIVE_SHA256 = "3402eecb712f0dd64469fd7633679b52ae6208f40dfbcd19976edb7846a0b7d9"
+R012_ARCHIVE_SHA256 = "caa1fc6a2d8814ffa5ec3f1acf123e346e50a17bbb89e22ec736c67f524c5246"
 R012_COLLISION_SHA256 = "aa5bac60d51b8ab0b09fbae1585a0615ee44df941bc3deb7506d17e52be8372c"
-HAND_REVISION = "7976ed1d8f0fc054ca7fcc5f63b6d3680da4e37d"
+HAND_REVISION = "05c3c6a395471939db4a8294ee4b79a81756285e"
 
 
 def r012(root):

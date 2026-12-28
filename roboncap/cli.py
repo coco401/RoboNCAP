@@ -32,7 +32,7 @@ def parser():
     mano = sub.add_parser("prepare-mano", help="Build exact local assets from authorized OBJ and texture")
     mano.add_argument("--source", required=True, type=Path)
     mano.add_argument("--out", required=True, type=Path)
-    fetch = sub.add_parser("fetch", help="Optional Hugging Face download; uses existing authorized access")
+    fetch = sub.add_parser("fetch", help="Optional Hugging Face download; downloads public, pinned datasets")
     fetch.add_argument("--kind", required=True, choices=("core", "hand"))
     fetch.add_argument("--revision", help="Optional exact pinned commit; reviewed Core and hand defaults are immutable")
     fetch.add_argument("--out", required=True, type=Path)
@@ -80,8 +80,11 @@ def main(argv=None):
                 from .hands import R012_ARCHIVE_SHA256, HAND_REVISION
                 if args.revision and args.revision != HAND_REVISION:
                     raise ValueError("Hand requires reviewed revision " + HAND_REVISION)
-                snapshot_download("coco401/RoboNCAP-Hand", repo_type="model", revision=HAND_REVISION,
-                                  local_dir=output, allow_patterns=["RoboNCAP-Hand-R01.2.zip", "README.md", "SHA256SUMS"])
+                snapshot_download(
+                    "coco401/RoboNCAP-Hand", repo_type="dataset", revision=HAND_REVISION,
+                    local_dir=output,
+                    allow_patterns=["RoboNCAP-Hand-R01.2.zip", "README.md", "RoboNCAP-Hand-L.glb", "SHA256SUMS"],
+                )
                 if digest(output / "RoboNCAP-Hand-R01.2.zip") != R012_ARCHIVE_SHA256:
                     raise ValueError("Hand archive differs from reviewed R01.2 package")
             result = dict(download_verified=True, kind=args.kind)

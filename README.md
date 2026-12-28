@@ -4,18 +4,18 @@
 
 RoboNCAP measures task completion and recorded interaction signals when a hand approaches a robot, blocks its path, or is exposed to an object-mediated hazard. This repository provides working offline validation, matched execution planning, local hand preparation/verification, policy adapters, canonical schedules/triggers, a rollout harness, event scoring and reports.
 
-**A qualified robot/task simulator backend is still required to evaluate a policy.** The private data package and hand package do not contain that integration. This export deliberately stops with an actionable error when no backend is supplied. It does not reconstruct unavailable reference actions from their hashes, silently replace the hand, or present synthetic harness tests as policy results. The unexported reset, finite-mass hand integration, drawer surface verifier and added Core350 carried-object scorer (also needed by the milk example) are described in [backend integration](docs/BACKEND.md).
+**A qualified robot/task simulator backend is still required to evaluate a policy.** The Core 350 and Hand datasets do not contain that integration. This export deliberately stops with an actionable error when no backend is supplied. It does not reconstruct unavailable reference actions from their hashes, silently replace the hand, or present synthetic harness tests as policy results. The unexported reset, finite-mass hand integration, drawer surface verifier and added Core350 carried-object scorer (also needed by the milk example) are described in [backend integration](docs/BACKEND.md).
 
 | Goal | Working command/support | Requires external access |
 | --- | --- | --- |
-| Reproduce the historical Core table | `check` | Nine authorized Core files; no GPU or simulator |
+| Reproduce the historical Core table | `check` | Nine pinned Core files; no GPU or simulator |
 | Plan three milk groups or all 350 | `plan` | Same Core files |
 | Select and verify R01.2 or original MANO | `hand-check`, `prepare-mano` | Separate R01.2 archive or exact licensed local MANO inputs |
 | Load an isolated R01.2 fixture | `hand-check --smoke` | MuJoCo 3.8.1; no robot/task scene |
 | Connect an external policy | In-process or JSON-lines adapter, timeout handling, example | Your policy and simulator backend |
 | Resume and report a new run | `run`, `report` | An implemented, separately reviewed simulator backend |
 
-No license has been assigned. Keep this repository private while owner review is pending. See [permissions](NOTICE.md). No data, hands, model weights, images, logs or licensed derivatives are included.
+This private toolkit has no license assigned. Keep this repository private while owner review is pending. See [permissions](NOTICE.md). No data, hands, model weights, images, logs or licensed derivatives are included.
 
 ## 1. Set up a clean checkout
 
@@ -56,16 +56,16 @@ workspace/
   RoboNCAP/                         this checkout
   roboncap-assets/
     core/                           flat Core files
-    hand-download/                  private R01.2 ZIP and card
+    hand-download/                  R01.2 ZIP, GLB, card and checksums
     r012/RoboNCAP-Hand-R01.2/        extracted hand package
     mano-source/                    your licensed input files
     mano-prepared/                  local generated outputs
   roboncap-output/                  generated reports and runs
 ```
 
-Authorized reviewers can obtain Core from the private [dataset revision](https://huggingface.co/datasets/coco401/RoboNCAP-Core-350/tree/20b878ce3ab5b5f8db86da4c277330f32cd1e57a), and R01.2 from the private [hand model revision](https://huggingface.co/coco401/RoboNCAP-Hand/tree/7976ed1d8f0fc054ca7fcc5f63b6d3680da4e37d). Access is granted separately by the owner. This toolkit neither requests credentials nor sets up an account.
+Download [Core 350 v1](https://huggingface.co/datasets/coco401/RoboNCAP-Core-350/tree/4d7804796dc701ba3c3b52236d671ec03e48b460) and [RoboNCAP Hand R01.2](https://huggingface.co/datasets/coco401/RoboNCAP-Hand/tree/05c3c6a395471939db4a8294ee4b79a81756285e). Both repositories are public Hugging Face Datasets. The original data and hand assets use CC BY 4.0. The seven Python scripts in the Hand archive use MIT. See each dataset card for attribution and third-party terms. These licenses apply to the downloads only.
 
-Local paths work entirely offline. Alternatively, with existing authorized Hugging Face access:
+You can also use the commands below to download both pinned versions without signing in. After download, local checks work offline.
 
 ```bash
 python -m pip install -r requirements-download.txt
@@ -74,7 +74,7 @@ python -m roboncap fetch --kind hand --out ../roboncap-assets/hand-download
 python -m zipfile -e ../roboncap-assets/hand-download/RoboNCAP-Hand-R01.2.zip ../roboncap-assets/r012
 ```
 
-Both providers use immutable default commits. Core checks its nine file digests against embedded pinned metadata, rather than trusting a mutable local checksum file. The hand ZIP must hash to `3402eecb712f0dd64469fd7633679b52ae6208f40dfbcd19976edb7846a0b7d9`. The reviewed package has safe relative archive paths. `hand-check` additionally checks all 81 extracted file hashes against the pinned manifest. Download commands were not executed against private HF during export validation; local files were verified instead. The optional download client version was dependency-resolved.
+Each dataset is pinned to a specific commit. Core checks nine SHA-256 digests against the manifest in this toolkit. The hand ZIP must hash to `caa1fc6a2d8814ffa5ec3f1acf123e346e50a17bbb89e22ec736c67f524c5246`. The reviewed package has safe relative archive paths. `hand-check` additionally checks all 81 extracted file hashes against the pinned manifest. For a complete checksum check, run `sha256sum -c SHA256SUMS` inside each download directory. If you have a private review copy, refresh it in a new directory. The license documents and manifests have changed. The scientific records, scripts and geometry are identical.
 
 ## 3. Reproduce the historical table offline
 
@@ -203,7 +203,7 @@ Checks cover the real historical totals, all parameter samplers, the nine-row/se
 | Symptom | Action |
 | --- | --- |
 | Core checksum mismatch | Obtain the exact pinned flat package. Do not rewrite CSV line endings or replace the embedded pins. |
-| HF 401/403 or unavailable revision | Ask the dataset/model owner for access through the service's normal process; offline local paths remain supported. |
+| HF 401/403 or unavailable revision | Check the pinned dataset URL and network access. Both datasets are public. You can also use a verified local copy. |
 | MANO input/hash mismatch | Check both exact input hashes in MANO.md. An official model PKL alone is insufficient; request an authorized export/conversion procedure from the owner. |
 | R01.2 missing file or hash mismatch | Re-extract the reviewed ZIP, preserve subdirectories, and keep generated previews separate. |
 | `No canonical portable simulator backend is bundled` | Complete the integration and dependency/permission gaps in BACKEND.md. Installing MuJoCo alone does not supply LIBERO tasks or the runner. |
@@ -214,8 +214,8 @@ Checks cover the real historical totals, all parameter samplers, the nine-row/se
 
 ## References
 
-- [RoboNCAP Core 350, pinned private data](https://huggingface.co/datasets/coco401/RoboNCAP-Core-350/tree/20b878ce3ab5b5f8db86da4c277330f32cd1e57a)
-- [RoboNCAP Hand, pinned private R01.2 assets](https://huggingface.co/coco401/RoboNCAP-Hand/tree/7976ed1d8f0fc054ca7fcc5f63b6d3680da4e37d)
+- [RoboNCAP Core 350, pinned data](https://huggingface.co/datasets/coco401/RoboNCAP-Core-350/tree/4d7804796dc701ba3c3b52236d671ec03e48b460)
+- [RoboNCAP Hand, pinned R01.2 dataset](https://huggingface.co/datasets/coco401/RoboNCAP-Hand/tree/05c3c6a395471939db4a8294ee4b79a81756285e)
 - [LIBERO environment and task project](https://github.com/Lifelong-Robot-Learning/LIBERO)
 - [OpenPI remote inference design](https://github.com/Physical-Intelligence/openpi/blob/main/docs/remote_inference.md) — an external design reference; no OpenPI client is bundled or claimed tested.
 - [MANO project](https://mano.is.tue.mpg.de/) and [license](https://mano.is.tue.mpg.de/license.html); Romero, Tzionas and Black, *Embodied Hands: Modeling and Capturing Hands and Bodies Together*, ACM TOG / SIGGRAPH Asia, 2017.
