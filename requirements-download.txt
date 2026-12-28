@@ -1,0 +1,2 @@
+# Optional download client; no account setup or credential storage is performed by RoboNCAP.
+huggingface_hub==1.2.3

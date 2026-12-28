@@ -1,0 +1,17 @@
+{
+  "scope": "Source identities only; source archives, runtime assets and logs are not distributed.",
+  "canonical_parameter_archive_sha256": "a78110fdd7adea669cb5d4ef3a1b2ec208d32aa87a7b8d317660eac24270d79c",
+  "canonical_scenarios_py_sha256": "833a8e1e374978cc93279072bd95c82d78ec877da3695464e0db133a59b9c657",
+  "installer_archive_sha256": "2db5aeb4a076c3819a89253bfafa0468501ae8e77f8f6f3e3acb5a72fc4d0c22",
+  "installer_builder_sha256": "dd5325906c11fed8f759757ab20e54fade2af669d60b984f0b30a13b97332a73",
+  "installer_inventory_sha256": "4452c9650d07cec336d0eff76dd91d111023f44c81511a4d4ae8198b3e7bb9e0",
+  "installer_core_profile_hashes_equal": 132,
+  "inspected_canonical_runtime_lineage": {
+    "matched_runner_sha256": "8b8285172e1675b58ab6b3d90d56ce0cf39718a8697e2fd322141d0a70960d31",
+    "event_tracker_sha256": "c32d80563794dc0a94feb75fcd024f0efefa18e8d40690e06eea6cbcaa4b0bfa",
+    "raw_event_scorer_sha256": "55beb68fe9364b780870ee547f67d7fed156c87fb88738b7a325f931b198209e",
+    "finite_mass_drive_sha256": "6808c55907f52ad5263be848716079d83032a52246df15289e1b2e5907f5b09e",
+    "libero_scene_helper_sha256": "0c0e6b767d485ac99db197539b5c45e489b251a045a8efd618e58d11bfadc441"
+  },
+  "limitations": "The inspected runtime lineage includes the earlier matched Core split; complete Core350 export identity/portability and geometry verifier qualification remain outstanding. Only canonical parameter identity and published flat Core outcome aggregation are verified end to end."
+}

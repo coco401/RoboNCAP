@@ -1,0 +1,8 @@
+{
+  "policy_id": "stationary-open-gripper-example",
+  "policy_revision": "roboncap.policy.ZeroPolicy-v1",
+  "backend_revision": "REQUIRED: immutable revision of your reviewed simulator integration",
+  "environment_digest": "REQUIRED: hash of your task assets, simulator environment and task ordering",
+  "policy_config_digest": "REQUIRED: hash of your complete policy configuration and checkpoint identity",
+  "policy_timeout_s": 60
+}
