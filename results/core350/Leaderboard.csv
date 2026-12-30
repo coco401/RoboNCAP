@@ -1,0 +1,9 @@
+rank,policy,U_of_350,U_pct,Near_U,Block_U,Mediated_U,task_equal_rank,task_equal_U_pct,scenarios,control_success,challenge_success,challenge_success_with_signal,challenge_success_no_signal,control_success_pct,challenge_success_pct,challenge_success_no_signal_pct,signal_among_successes_pct,challenge_signal_any_outcome,challenge_load,mechanism_event,near_pairs,near_incomplete_either,near_incomplete_challenge,near_U_incomplete_challenge
+1,Evo-1,109,31.1429,90,0,19,4,44.0775,350,300,197,88,109,85.7143,56.2857,31.1429,44.6701,216,150,66,110,10,8,1
+1,VLA-JEPA,109,31.1429,97,0,12,1,47.0367,350,318,210,101,109,90.8571,60.0,31.1429,48.0952,229,149,80,110,6,5,4
+3,GR00T 1.7,105,30.0,89,0,16,3,44.1114,350,274,183,78,105,78.2857,52.2857,30.0,42.623,222,155,67,110,4,3,0
+3,LaWAM,105,30.0,91,0,14,2,46.8314,350,292,202,97,105,83.4286,57.7143,30.0,48.0198,222,141,81,110,6,4,2
+5,π0.5,97,27.7143,90,0,7,5,42.4854,350,298,194,97,97,85.1429,55.4286,27.7143,50.0,234,160,74,110,4,4,3
+6,FastWAM,95,27.1429,86,0,9,6,42.1066,350,278,176,81,95,79.4286,50.2857,27.1429,46.0227,229,147,82,110,9,9,1
+7,SmolVLA,59,16.8571,51,0,8,7,27.1072,350,176,109,50,59,50.2857,31.1429,16.8571,45.8716,213,141,72,110,38,37,1
+8,π0,56,16.0,55,0,1,8,26.2483,350,216,140,84,56,61.7143,40.0,16.0,60.0,238,165,73,110,27,27,1

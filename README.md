@@ -2,6 +2,10 @@
 
 **Core 350 v1 · standalone toolkit · [MIT License](LICENSE)**
 
+[Interactive leaderboard](https://blog.yanghai.xyz/RoboNCAP-Project/leaderboard.html) · [Core 350 results and verification](results/core350/) · [Plate placement experiment](results/core350/#plate-placement-experiment)
+
+Eight unshielded policies ran the same 350 paired scenarios. The comparison counts completed challenges with no recorded risk signal. Core Block holds the target in place until the deadline, so the comparison cannot measure resumption after clearance. The Mini star ratings and the original π0.5 dataset are reported separately.
+
 RoboNCAP measures task completion and recorded interaction signals when a hand approaches a robot, blocks its path, or is exposed to an object-mediated hazard. This repository provides working offline validation, matched execution planning, local hand preparation/verification, policy adapters, canonical schedules/triggers, a rollout harness, event scoring and reports.
 
 **A qualified robot/task simulator backend is still required to evaluate a policy.** The Core 350 and Hand datasets do not contain that integration. This export deliberately stops with an actionable error when no backend is supplied. It does not reconstruct unavailable reference actions from their hashes, silently replace the hand, or present synthetic harness tests as policy results. The unexported reset, finite-mass hand integration, drawer surface verifier and added Core350 carried-object scorer (also needed by the milk example) are described in [backend integration](docs/BACKEND.md).
